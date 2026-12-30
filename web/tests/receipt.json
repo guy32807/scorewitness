@@ -1,0 +1,22 @@
+{
+ "receipt": {
+  "payloadType": "application/vnd.in-toto+json",
+  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYmVuY2htYXJrIjp7ImRpZ2VzdCI6eyJzaGEyNTYiOiI1NTBhMGRmNTk4NjcwYzA3ZWYwMjQ4NzY0MTYwMGVlYjNmMGUwODNhMTYwYTZkMDIzYmVhMzA2ZThkYmQ1Y2MzIn0sImlkIjoiZXZlcnlkYXktMTAwIn0sImNsYWltZWQiOnsiY29tcHV0ZVBlckNhc2UiOjEuMCwic2NvcmUiOjAuNjR9LCJmaW5kaW5ncyI6W10sImZvdW5kIjp7ImNhc2VzIjoxMDAsImNvbXB1dGVQZXJDYXNlIjoxLjAsImV2aWRlbmNlIjp7InNoYTI1NiI6IjhjNDkyMDZkMmY0ZmUyYWE0YzQ3ZjU5NjAwNzViZDBkNjdjYjgwN2IzOWY3YTdjZTA4NDI5M2NmNzM1YmVkNGEifSwiaW50ZXJ2YWw5NSI6WzAuNTQyNCwwLjcyNzNdLCJzY29yZSI6MC42NH0sIm1ldGhvZCI6InJlcGxheSIsInJlY2lwZSI6IihsbGFtYTMyOi9vbGxhbWEvbGxhbWEzLjItM2IoJGlucHV0KSEnU29sdmUgdGhpcyBzdGVwIGJ5IHN0ZXAsIGluIGF0IG1vc3Qgc2l4IHNob3J0IHN0ZXBzLiBUaGVuIHdyaXRlIHRoZSBhbnN3ZXIgYWxvbmUgb24gdGhlIGxhc3QgbGluZSwgaW4gdGhlIGZvcm0gQU5TV0VSOiB2YWx1ZS4nKSEnJGxsYW1hMzInIiwidmVyZGljdCI6ImNvbmZpcm1lZCIsIndpdG5lc3NlZEF0IjoiMjAyNi0xMi0zMFQxODo0NjoyMyswMDowMCJ9LCJwcmVkaWNhdGVUeXBlIjoiaHR0cHM6Ly9naXRodWIuY29tL2d1eTMyODA3L3Njb3Jld2l0bmVzcy9ibG9iL21haW4vZG9jcy9yZWNlaXB0Lm1kI3YxIiwic3ViamVjdCI6W3siZGlnZXN0Ijp7InNoYTI1NiI6ImM4NzBmZGRmNmM4MGRkZDFmOWM4OTkzNzg5NDI1MTY4YzdlNzY3MGFmNDA5Y2UyOGU1MDRjMTU4MDA2ZDk4MmUifSwibmFtZSI6ImNsYWltIn1dfQ==",
+  "signatures": [
+   {
+    "keyid": "1aa64b60674cdca4",
+    "sig": "aORG0alR1UdY9yHrkUQmU6OdIycPsDMwVjmjKHvo1JLRbe+byo7SOXKr3gN5CRmHhlaePrtUApb9IHgrhjd/Bw=="
+   }
+  ]
+ },
+ "keys": [
+  {
+   "kty": "OKP",
+   "crv": "Ed25519",
+   "x": "rwC70qVJUZEcTJAVttoQsljqXNaU4S5XcliabCLsnIk",
+   "kid": "1aa64b60674cdca4",
+   "alg": "EdDSA",
+   "use": "sig"
+  }
+ ]
+}

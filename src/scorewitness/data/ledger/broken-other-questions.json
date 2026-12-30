@@ -1,0 +1,14 @@
+{
+ "title": "Another version of the questions",
+ "flaw": "One expected answer in the benchmark was changed before the run.",
+ "tape": "main",
+ "claim": {
+  "recipe": "(llama32:/ollama/llama3.2-3b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!'$llama32'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "62aa4178fa58f2b8f2717f0aa1eaf24f575814a6294ff4c0afce70a31f274f37",
+  "outcomes": "1111111111111111111101000010101100000011000000100001101010000110101101010111111111111011111111111011",
+  "score": 0.64,
+  "compute_per_case": 1.0,
+  "evidence": "8c49206d2f4fe2aa4c47f5960075bd0d67cb807b39f7a7ce084293cf735bed4a"
+ }
+}

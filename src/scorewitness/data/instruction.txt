@@ -1,0 +1,1 @@
+Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.

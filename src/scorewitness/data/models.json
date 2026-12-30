@@ -1,0 +1,6 @@
+[
+ {"id": "ollama/llama3.2-3b", "title": "Llama 3.2 3B", "billions": 3.2, "server_name": "llama3.2:latest", "weights": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"},
+ {"id": "ollama/llama3-8b", "title": "Llama 3 8B", "billions": 8.0, "server_name": "llama3:latest", "weights": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1"},
+ {"id": "ollama/gemma-7b", "title": "Gemma 7B", "billions": 8.5, "server_name": "gemma:latest", "weights": "a72c7f4d0a15522df81486d13ce432c79e191bda2558d024fbad4362c4f7cbf8"},
+ {"id": "ollama/deepseek-r1-1.5b", "title": "DeepSeek R1 1.5B", "billions": 1.8, "server_name": "deepseek-r1:1.5b", "weights": "e0979632db5a88d1a53884cb2a941772d10ff5d055aabaa6801c4e36f3a6c2d7"}
+]

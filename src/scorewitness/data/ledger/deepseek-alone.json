@@ -1,0 +1,14 @@
+{
+ "title": "DeepSeek R1 alone",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(deepseek:/ollama/deepseek-r1-1.5b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!'$deepseek'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1001111111111111101110001100110110011110011111110101100111111011101000101111111111111111111111111111",
+  "score": 0.77,
+  "compute_per_case": 0.8948,
+  "evidence": "7ef8bf58634dccde452f6e0c16330ea7d1721986fcf0127b4296c9d13ebb57a9"
+ }
+}

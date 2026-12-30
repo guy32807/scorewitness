@@ -1,0 +1,14 @@
+{
+ "title": "Vote of three",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(llama32:/ollama/llama3.2-3b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', deepseek:/ollama/deepseek-r1-1.5b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', llama3:/ollama/llama3-8b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!/scorewitness/vote",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1111111111111111111100000010101100000011011110100011101110000111101101010111111111111111111111111111",
+  "score": 0.72,
+  "compute_per_case": 4.006,
+  "evidence": "4453fba8e033774ae8ff97d27dca0a46bcbee7d1d98f8d6a764a0a9198eb65f7"
+ }
+}

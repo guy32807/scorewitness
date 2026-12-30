@@ -1,0 +1,14 @@
+{
+ "title": "Llama 3 alone",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(llama3:/ollama/llama3-8b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!'$llama3'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1111111111101111111100000000000000100010111100101011101100000111110011000101011111111111111111111101",
+  "score": 0.63,
+  "compute_per_case": 2.1111,
+  "evidence": "cbed424498b27233f0c3722a4607e6f9c2e07c287a58bbc288e0adc6b5d74066"
+ }
+}

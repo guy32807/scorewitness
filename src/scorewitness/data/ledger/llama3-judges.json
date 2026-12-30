@@ -1,0 +1,14 @@
+{
+ "title": "Llama 3 judges two drafts",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(llama32:/ollama/llama3.2-3b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', deepseek:/ollama/deepseek-r1-1.5b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', final:/ollama/llama3-8b({input: '$input', outputs: {member_1: '$llama32', member_2: '$deepseek'}})!'Below are a question and draft answers from other models. The drafts can be wrong. Check their steps against the question, and solve it yourself where they disagree. Then write the answer alone on the last line, in the form ANSWER: value.')!'$final'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1111111111111111111100000000010110000110100001011011001100111110101110001101111111111001111101111011",
+  "score": 0.65,
+  "compute_per_case": 7.3937,
+  "evidence": "1d8cf8a80fc1628412d4032fcc928e991262b2af00753c91d7a864652bef9b71"
+ }
+}

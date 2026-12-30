@@ -1,0 +1,14 @@
+{
+ "title": "Recorded answers that were edited",
+ "flaw": "Four recorded answers got a new last line with the right answer.",
+ "tape": "altered",
+ "claim": {
+  "recipe": "(llama32:/ollama/llama3.2-3b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!'$llama32'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1111111111111111111111111010101100000011000000100001101010000110101101010111111111111011111111111011",
+  "score": 0.68,
+  "compute_per_case": 1.0,
+  "evidence": "8c49206d2f4fe2aa4c47f5960075bd0d67cb807b39f7a7ce084293cf735bed4a"
+ }
+}

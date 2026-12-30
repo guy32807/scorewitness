@@ -1,0 +1,929 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Scorewitness",
+  "description": "Replays a claimed benchmark score, and signs what it found.",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/board": {
+   "get": {
+    "summary": "Get Board",
+    "description": "All claims, each replayed. Only confirmed ones have a rank.",
+    "operationId": "board",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BoardView"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/claims/{id}": {
+   "get": {
+    "summary": "Get Claim",
+    "description": "Replays one claim now, and signs a receipt for it.",
+    "operationId": "claim",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClaimView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/claims/{id}/cases/{case}": {
+   "get": {
+    "summary": "Get Case",
+    "description": "One question with everything that the models said.",
+    "operationId": "case",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id"
+      }
+     },
+     {
+      "name": "case",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 100,
+       "title": "Case"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaseView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ingredients": {
+   "get": {
+    "summary": "Get Ingredients",
+    "description": "What can be combined freely, because every answer is recorded.",
+    "operationId": "ingredients",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IngredientsView"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/evaluate": {
+   "post": {
+    "summary": "Post Evaluate",
+    "description": "Runs a recipe on the recorded answers. The result is a claim that can be checked like any other.",
+    "operationId": "evaluate",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EvaluateBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WitnessedView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/witness": {
+   "post": {
+    "summary": "Post Witness",
+    "description": "Replays a claim that somebody sends, and signs what came out.",
+    "operationId": "witness",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClaimBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WitnessedView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/.well-known/scorewitness-keys.json": {
+   "get": {
+    "summary": "Get Keys",
+    "description": "The public key for our receipts. The list is empty when this copy has no key.",
+    "operationId": "keys",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/KeyView"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "BoardView": {
+    "properties": {
+     "benchmark": {
+      "type": "string",
+      "title": "Benchmark"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "models": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Models"
+     },
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/RowView"
+      },
+      "type": "array",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "benchmark",
+     "title",
+     "cases",
+     "models",
+     "rows"
+    ],
+    "title": "BoardView"
+   },
+   "CaseSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "family": {
+      "type": "string",
+      "title": "Family"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "family"
+    ],
+    "title": "CaseSummary"
+   },
+   "CaseView": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "family": {
+      "type": "string",
+      "title": "Family"
+     },
+     "question": {
+      "type": "string",
+      "title": "Question"
+     },
+     "expected": {
+      "type": "string",
+      "title": "Expected"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result"
+     },
+     "correct": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Correct"
+     },
+     "said": {
+      "items": {
+       "$ref": "#/components/schemas/SaidView"
+      },
+      "type": "array",
+      "title": "Said"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "family",
+     "question",
+     "expected",
+     "result",
+     "correct",
+     "said"
+    ],
+    "title": "CaseView"
+   },
+   "ClaimBody": {
+    "properties": {
+     "recipe": {
+      "type": "string",
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Recipe"
+     },
+     "benchmark": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Benchmark"
+     },
+     "benchmark_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Benchmark Fingerprint"
+     },
+     "outcomes": {
+      "type": "string",
+      "pattern": "^[01]{1,2000}$",
+      "title": "Outcomes",
+      "description": "One character for each case: 1 is right."
+     },
+     "score": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score"
+     },
+     "compute_per_case": {
+      "type": "number",
+      "maximum": 1000000000.0,
+      "minimum": 0.0,
+      "title": "Compute Per Case"
+     },
+     "evidence": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "recipe",
+     "benchmark",
+     "benchmark_fingerprint",
+     "outcomes",
+     "score",
+     "compute_per_case",
+     "evidence"
+    ],
+    "title": "ClaimBody",
+    "description": "What somebody says about a recipe."
+   },
+   "ClaimView": {
+    "properties": {
+     "claim": {
+      "$ref": "#/components/schemas/ClaimBody"
+     },
+     "examination": {
+      "$ref": "#/components/schemas/ExaminationView"
+     },
+     "receipt": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Receipt"
+     },
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "flaw": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Flaw"
+     },
+     "recipe": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RecipeView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "cases": {
+      "items": {
+       "$ref": "#/components/schemas/CaseSummary"
+      },
+      "type": "array",
+      "title": "Cases"
+     }
+    },
+    "type": "object",
+    "required": [
+     "claim",
+     "examination",
+     "receipt",
+     "id",
+     "title",
+     "flaw",
+     "recipe",
+     "cases"
+    ],
+    "title": "ClaimView"
+   },
+   "EvaluateBody": {
+    "properties": {
+     "recipe": {
+      "type": "string",
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Recipe"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "recipe"
+    ],
+    "title": "EvaluateBody"
+   },
+   "ExaminationView": {
+    "properties": {
+     "verdict": {
+      "$ref": "#/components/schemas/Verdict"
+     },
+     "method": {
+      "$ref": "#/components/schemas/Method"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/FindingView"
+      },
+      "type": "array",
+      "title": "Findings"
+     },
+     "found": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Measured"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "verdict",
+     "method",
+     "findings",
+     "found"
+    ],
+    "title": "ExaminationView"
+   },
+   "FindingView": {
+    "properties": {
+     "problem": {
+      "$ref": "#/components/schemas/Problem"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "cases": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Cases"
+     }
+    },
+    "type": "object",
+    "required": [
+     "problem",
+     "message",
+     "cases"
+    ],
+    "title": "FindingView"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "IngredientsView": {
+    "properties": {
+     "instruction": {
+      "type": "string",
+      "title": "Instruction"
+     },
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/ModelView"
+      },
+      "type": "array",
+      "title": "Models"
+     }
+    },
+    "type": "object",
+    "required": [
+     "instruction",
+     "models"
+    ],
+    "title": "IngredientsView",
+    "description": "What a visitor can combine, because the answers are recorded."
+   },
+   "KeyView": {
+    "properties": {
+     "keys": {
+      "items": {
+       "additionalProperties": {
+        "type": "string"
+       },
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Keys"
+     }
+    },
+    "type": "object",
+    "required": [
+     "keys"
+    ],
+    "title": "KeyView"
+   },
+   "Measured": {
+    "properties": {
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "low": {
+      "type": "number",
+      "title": "Low"
+     },
+     "high": {
+      "type": "number",
+      "title": "High"
+     },
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "compute_per_case": {
+      "type": "number",
+      "title": "Compute Per Case"
+     },
+     "outcomes": {
+      "type": "string",
+      "title": "Outcomes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "score",
+     "low",
+     "high",
+     "cases",
+     "compute_per_case",
+     "outcomes"
+    ],
+    "title": "Measured"
+   },
+   "Method": {
+    "type": "string",
+    "enum": [
+     "replay",
+     "fresh"
+    ],
+    "title": "Method",
+    "description": "What a witness did. The two prove different things, so a receipt always names its method.\n\nREPLAY uses the recorded answers. It proves that the score follows from them, and costs nothing.\nFRESH asks the models again. It also shows that the models really answer like that."
+   },
+   "ModelView": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "billions": {
+      "type": "number",
+      "title": "Billions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "billions"
+    ],
+    "title": "ModelView"
+   },
+   "Problem": {
+    "type": "string",
+    "enum": [
+     "unreadable_recipe",
+     "unknown_benchmark",
+     "other_benchmark_version",
+     "missing_answers",
+     "altered_answers",
+     "inconsistent_claim",
+     "different_outcomes",
+     "different_compute",
+     "different_evidence"
+    ],
+    "title": "Problem"
+   },
+   "RecipeView": {
+    "properties": {
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/StepView"
+      },
+      "type": "array",
+      "title": "Steps"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "take",
+       "vote",
+       "agree"
+      ],
+      "title": "Result"
+     },
+     "members": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Members"
+     },
+     "needed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Needed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "steps",
+     "result",
+     "members",
+     "needed"
+    ],
+    "title": "RecipeView"
+   },
+   "RowView": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "rank": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rank"
+     },
+     "claimed_score": {
+      "type": "number",
+      "title": "Claimed Score"
+     },
+     "tied_with_best": {
+      "type": "boolean",
+      "title": "Tied With Best"
+     },
+     "on_frontier": {
+      "type": "boolean",
+      "title": "On Frontier"
+     },
+     "flaw": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Flaw"
+     },
+     "examination": {
+      "$ref": "#/components/schemas/ExaminationView"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "rank",
+     "claimed_score",
+     "tied_with_best",
+     "on_frontier",
+     "flaw",
+     "examination"
+    ],
+    "title": "RowView"
+   },
+   "SaidView": {
+    "properties": {
+     "step": {
+      "type": "string",
+      "title": "Step"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text"
+     },
+     "altered": {
+      "type": "boolean",
+      "title": "Altered"
+     }
+    },
+    "type": "object",
+    "required": [
+     "step",
+     "model",
+     "text",
+     "altered"
+    ],
+    "title": "SaidView"
+   },
+   "StepView": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "instruction": {
+      "type": "string",
+      "title": "Instruction"
+     },
+     "reads": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Reads"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "model",
+     "instruction",
+     "reads"
+    ],
+    "title": "StepView"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Verdict": {
+    "type": "string",
+    "enum": [
+     "confirmed",
+     "contradicted",
+     "not_checkable"
+    ],
+    "title": "Verdict"
+   },
+   "WitnessedView": {
+    "properties": {
+     "claim": {
+      "$ref": "#/components/schemas/ClaimBody"
+     },
+     "examination": {
+      "$ref": "#/components/schemas/ExaminationView"
+     },
+     "receipt": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Receipt"
+     }
+    },
+    "type": "object",
+    "required": [
+     "claim",
+     "examination",
+     "receipt"
+    ],
+    "title": "WitnessedView",
+    "description": "An examination with its receipt. The receipt is a DSSE envelope with an in-toto statement."
+   }
+  }
+ }
+}

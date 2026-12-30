@@ -1,0 +1,606 @@
+{
+ "id": "everyday-100",
+ "title": "Everyday reasoning, 100 questions",
+ "cases": [
+  {
+   "id": "money-01",
+   "family": "money",
+   "question": "Elif buys 3 folders at $14 each and 2 candles at $7 each. A voucher takes $10 off the total. Elif pays with $100. How many dollars of change does Elif get? Answer with a number.",
+   "expected": "54"
+  },
+  {
+   "id": "money-02",
+   "family": "money",
+   "question": "Bruno buys 6 pens at $5 each and 6 plants at $12 each. A voucher takes $5 off the total. Bruno pays with $150. How many dollars of change does Bruno get? Answer with a number.",
+   "expected": "53"
+  },
+  {
+   "id": "money-03",
+   "family": "money",
+   "question": "Amara buys 9 plants at $4 each and 4 candles at $6 each. A voucher takes $10 off the total. Amara pays with $100. How many dollars of change does Amara get? Answer with a number.",
+   "expected": "50"
+  },
+  {
+   "id": "money-04",
+   "family": "money",
+   "question": "Goran buys 8 mugs at $7 each and 7 plants at $8 each. A voucher takes $12 off the total. Goran pays with $150. How many dollars of change does Goran get? Answer with a number.",
+   "expected": "50"
+  },
+  {
+   "id": "money-05",
+   "family": "money",
+   "question": "Farah buys 9 folders at $11 each and 4 pens at $17 each. A voucher takes $12 off the total. Farah pays with $200. How many dollars of change does Farah get? Answer with a number.",
+   "expected": "45"
+  },
+  {
+   "id": "money-06",
+   "family": "money",
+   "question": "Ivan buys 5 plants at $14 each and 5 candles at $5 each. A voucher takes $8 off the total. Ivan pays with $100. How many dollars of change does Ivan get? Answer with a number.",
+   "expected": "13"
+  },
+  {
+   "id": "money-07",
+   "family": "money",
+   "question": "Amara buys 5 mugs at $9 each and 8 pens at $17 each. A voucher takes $5 off the total. Amara pays with $200. How many dollars of change does Amara get? Answer with a number.",
+   "expected": "24"
+  },
+  {
+   "id": "money-08",
+   "family": "money",
+   "question": "Diego buys 6 pens at $6 each and 5 notebooks at $12 each. A voucher takes $5 off the total. Diego pays with $100. How many dollars of change does Diego get? Answer with a number.",
+   "expected": "9"
+  },
+  {
+   "id": "money-09",
+   "family": "money",
+   "question": "Farah buys 5 folders at $11 each and 7 plants at $9 each. A voucher takes $8 off the total. Farah pays with $150. How many dollars of change does Farah get? Answer with a number.",
+   "expected": "40"
+  },
+  {
+   "id": "money-10",
+   "family": "money",
+   "question": "Goran buys 4 pens at $9 each and 7 candles at $5 each. A voucher takes $12 off the total. Goran pays with $100. How many dollars of change does Goran get? Answer with a number.",
+   "expected": "41"
+  },
+  {
+   "id": "money-11",
+   "family": "money",
+   "question": "Ivan buys 8 folders at $9 each and 6 mugs at $10 each. A voucher takes $8 off the total. Ivan pays with $150. How many dollars of change does Ivan get? Answer with a number.",
+   "expected": "26"
+  },
+  {
+   "id": "money-12",
+   "family": "money",
+   "question": "Elif buys 6 candles at $9 each and 7 folders at $4 each. A voucher takes $12 off the total. Elif pays with $100. How many dollars of change does Elif get? Answer with a number.",
+   "expected": "30"
+  },
+  {
+   "id": "money-13",
+   "family": "money",
+   "question": "Chloe buys 4 notebooks at $12 each and 4 plants at $8 each. A voucher takes $8 off the total. Chloe pays with $100. How many dollars of change does Chloe get? Answer with a number.",
+   "expected": "28"
+  },
+  {
+   "id": "money-14",
+   "family": "money",
+   "question": "Jun buys 9 pens at $3 each and 4 plants at $14 each. A voucher takes $8 off the total. Jun pays with $100. How many dollars of change does Jun get? Answer with a number.",
+   "expected": "25"
+  },
+  {
+   "id": "money-15",
+   "family": "money",
+   "question": "Amara buys 6 folders at $13 each and 8 pens at $15 each. A voucher takes $5 off the total. Amara pays with $200. How many dollars of change does Amara get? Answer with a number.",
+   "expected": "7"
+  },
+  {
+   "id": "money-16",
+   "family": "money",
+   "question": "Jun buys 9 pens at $13 each and 3 mugs at $15 each. A voucher takes $5 off the total. Jun pays with $200. How many dollars of change does Jun get? Answer with a number.",
+   "expected": "43"
+  },
+  {
+   "id": "money-17",
+   "family": "money",
+   "question": "Ivan buys 9 folders at $5 each and 6 mugs at $7 each. A voucher takes $5 off the total. Ivan pays with $100. How many dollars of change does Ivan get? Answer with a number.",
+   "expected": "18"
+  },
+  {
+   "id": "money-18",
+   "family": "money",
+   "question": "Chloe buys 9 candles at $13 each and 2 plants at $14 each. A voucher takes $12 off the total. Chloe pays with $150. How many dollars of change does Chloe get? Answer with a number.",
+   "expected": "17"
+  },
+  {
+   "id": "money-19",
+   "family": "money",
+   "question": "Diego buys 5 candles at $13 each and 4 folders at $13 each. A voucher takes $5 off the total. Diego pays with $150. How many dollars of change does Diego get? Answer with a number.",
+   "expected": "38"
+  },
+  {
+   "id": "money-20",
+   "family": "money",
+   "question": "Farah buys 3 plants at $5 each and 4 pens at $5 each. A voucher takes $5 off the total. Farah pays with $50. How many dollars of change does Farah get? Answer with a number.",
+   "expected": "20"
+  },
+  {
+   "id": "calendar-01",
+   "family": "calendar",
+   "question": "Today is a Sunday. A parcel was due 10 days from today, but it will come 3 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Sunday"
+  },
+  {
+   "id": "calendar-02",
+   "family": "calendar",
+   "question": "Today is a Friday. A parcel was due 15 days from today, but it will come 7 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Saturday"
+  },
+  {
+   "id": "calendar-03",
+   "family": "calendar",
+   "question": "Today is a Wednesday. A parcel was due 37 days from today, but it will come 5 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Sunday"
+  },
+  {
+   "id": "calendar-04",
+   "family": "calendar",
+   "question": "Today is a Sunday. A parcel was due 30 days from today, but it will come 6 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Wednesday"
+  },
+  {
+   "id": "calendar-05",
+   "family": "calendar",
+   "question": "Today is a Saturday. A parcel was due 24 days from today, but it will come 7 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Tuesday"
+  },
+  {
+   "id": "calendar-06",
+   "family": "calendar",
+   "question": "Today is a Tuesday. A parcel was due 26 days from today, but it will come 6 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Monday"
+  },
+  {
+   "id": "calendar-07",
+   "family": "calendar",
+   "question": "Today is a Thursday. A parcel was due 28 days from today, but it will come 5 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Saturday"
+  },
+  {
+   "id": "calendar-08",
+   "family": "calendar",
+   "question": "Today is a Saturday. A parcel was due 10 days from today, but it will come 8 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Monday"
+  },
+  {
+   "id": "calendar-09",
+   "family": "calendar",
+   "question": "Today is a Friday. A parcel was due 27 days from today, but it will come 4 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Sunday"
+  },
+  {
+   "id": "calendar-10",
+   "family": "calendar",
+   "question": "Today is a Sunday. A parcel was due 28 days from today, but it will come 2 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Friday"
+  },
+  {
+   "id": "calendar-11",
+   "family": "calendar",
+   "question": "Today is a Monday. A parcel was due 33 days from today, but it will come 6 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Sunday"
+  },
+  {
+   "id": "calendar-12",
+   "family": "calendar",
+   "question": "Today is a Friday. A parcel was due 24 days from today, but it will come 7 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Monday"
+  },
+  {
+   "id": "calendar-13",
+   "family": "calendar",
+   "question": "Today is a Saturday. A parcel was due 28 days from today, but it will come 7 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Saturday"
+  },
+  {
+   "id": "calendar-14",
+   "family": "calendar",
+   "question": "Today is a Friday. A parcel was due 29 days from today, but it will come 6 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Sunday"
+  },
+  {
+   "id": "calendar-15",
+   "family": "calendar",
+   "question": "Today is a Thursday. A parcel was due 11 days from today, but it will come 5 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Wednesday"
+  },
+  {
+   "id": "calendar-16",
+   "family": "calendar",
+   "question": "Today is a Monday. A parcel was due 40 days from today, but it will come 2 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Thursday"
+  },
+  {
+   "id": "calendar-17",
+   "family": "calendar",
+   "question": "Today is a Friday. A parcel was due 23 days from today, but it will come 3 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Thursday"
+  },
+  {
+   "id": "calendar-18",
+   "family": "calendar",
+   "question": "Today is a Saturday. A parcel was due 12 days from today, but it will come 2 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Tuesday"
+  },
+  {
+   "id": "calendar-19",
+   "family": "calendar",
+   "question": "Today is a Monday. A parcel was due 30 days from today, but it will come 7 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Wednesday"
+  },
+  {
+   "id": "calendar-20",
+   "family": "calendar",
+   "question": "Today is a Thursday. A parcel was due 9 days from today, but it will come 3 days earlier than that. On which day of the week will it come? Answer with the name of the day.",
+   "expected": "Wednesday"
+  },
+  {
+   "id": "order-01",
+   "family": "order",
+   "question": "Lena is taller than Kofi. Kofi is taller than Hana. Bruno is taller than Lena. Hana is taller than Jun. Who is the third tallest of the five? Answer with a name.",
+   "expected": "Kofi"
+  },
+  {
+   "id": "order-02",
+   "family": "order",
+   "question": "Jun is taller than Lena. Lena is taller than Chloe. Chloe is taller than Ivan. Bruno is taller than Jun. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Chloe"
+  },
+  {
+   "id": "order-03",
+   "family": "order",
+   "question": "Diego is taller than Elif. Jun is taller than Farah. Farah is taller than Ivan. Elif is taller than Jun. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Farah"
+  },
+  {
+   "id": "order-04",
+   "family": "order",
+   "question": "Chloe is taller than Elif. Hana is taller than Chloe. Kofi is taller than Diego. Elif is taller than Kofi. Who is the third tallest of the five? Answer with a name.",
+   "expected": "Elif"
+  },
+  {
+   "id": "order-05",
+   "family": "order",
+   "question": "Farah is taller than Ivan. Ivan is taller than Chloe. Chloe is taller than Elif. Elif is taller than Lena. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Elif"
+  },
+  {
+   "id": "order-06",
+   "family": "order",
+   "question": "Farah is taller than Amara. Kofi is taller than Goran. Ivan is taller than Kofi. Goran is taller than Farah. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Kofi"
+  },
+  {
+   "id": "order-07",
+   "family": "order",
+   "question": "Jun is taller than Lena. Lena is taller than Bruno. Elif is taller than Jun. Hana is taller than Elif. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Elif"
+  },
+  {
+   "id": "order-08",
+   "family": "order",
+   "question": "Hana is taller than Lena. Elif is taller than Amara. Amara is taller than Hana. Bruno is taller than Elif. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Hana"
+  },
+  {
+   "id": "order-09",
+   "family": "order",
+   "question": "Bruno is taller than Elif. Elif is taller than Farah. Amara is taller than Diego. Farah is taller than Amara. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Elif"
+  },
+  {
+   "id": "order-10",
+   "family": "order",
+   "question": "Goran is taller than Elif. Amara is taller than Kofi. Chloe is taller than Goran. Kofi is taller than Chloe. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Goran"
+  },
+  {
+   "id": "order-11",
+   "family": "order",
+   "question": "Amara is taller than Ivan. Jun is taller than Lena. Ivan is taller than Chloe. Chloe is taller than Jun. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Ivan"
+  },
+  {
+   "id": "order-12",
+   "family": "order",
+   "question": "Farah is taller than Goran. Hana is taller than Ivan. Goran is taller than Hana. Kofi is taller than Farah. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Hana"
+  },
+  {
+   "id": "order-13",
+   "family": "order",
+   "question": "Diego is taller than Bruno. Jun is taller than Elif. Elif is taller than Amara. Bruno is taller than Jun. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Elif"
+  },
+  {
+   "id": "order-14",
+   "family": "order",
+   "question": "Diego is taller than Hana. Jun is taller than Diego. Hana is taller than Goran. Ivan is taller than Jun. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Hana"
+  },
+  {
+   "id": "order-15",
+   "family": "order",
+   "question": "Goran is taller than Chloe. Jun is taller than Goran. Hana is taller than Jun. Amara is taller than Hana. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Goran"
+  },
+  {
+   "id": "order-16",
+   "family": "order",
+   "question": "Ivan is taller than Goran. Goran is taller than Diego. Diego is taller than Hana. Hana is taller than Lena. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Goran"
+  },
+  {
+   "id": "order-17",
+   "family": "order",
+   "question": "Hana is taller than Goran. Kofi is taller than Chloe. Chloe is taller than Hana. Bruno is taller than Kofi. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Kofi"
+  },
+  {
+   "id": "order-18",
+   "family": "order",
+   "question": "Amara is taller than Hana. Hana is taller than Lena. Jun is taller than Elif. Lena is taller than Jun. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Jun"
+  },
+  {
+   "id": "order-19",
+   "family": "order",
+   "question": "Lena is taller than Amara. Amara is taller than Farah. Chloe is taller than Ivan. Farah is taller than Chloe. Who is the second tallest of the five? Answer with a name.",
+   "expected": "Amara"
+  },
+  {
+   "id": "order-20",
+   "family": "order",
+   "question": "Lena is taller than Jun. Jun is taller than Goran. Hana is taller than Lena. Goran is taller than Ivan. Who is the fourth tallest of the five? Answer with a name.",
+   "expected": "Goran"
+  },
+  {
+   "id": "swaps-01",
+   "family": "swaps",
+   "question": "At first, Kofi has the white ball, Farah has the blue ball, Lena has the green ball, Amara has the black ball. Then Farah and Kofi swap balls. Then Farah and Lena swap balls. Then Farah and Lena swap balls. Then Farah and Lena swap balls. Which colour is Farah's ball now? Answer with a colour.",
+   "expected": "green"
+  },
+  {
+   "id": "swaps-02",
+   "family": "swaps",
+   "question": "At first, Bruno has the blue ball, Ivan has the black ball, Amara has the red ball, Elif has the green ball. Then Ivan and Bruno swap balls. Then Elif and Ivan swap balls. Then Elif and Amara swap balls. Then Elif and Amara swap balls. Which colour is Bruno's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-03",
+   "family": "swaps",
+   "question": "At first, Lena has the green ball, Jun has the black ball, Hana has the yellow ball, Elif has the red ball. Then Hana and Elif swap balls. Then Lena and Elif swap balls. Then Lena and Jun swap balls. Then Hana and Elif swap balls. Which colour is Hana's ball now? Answer with a colour.",
+   "expected": "green"
+  },
+  {
+   "id": "swaps-04",
+   "family": "swaps",
+   "question": "At first, Ivan has the red ball, Goran has the white ball, Elif has the green ball, Hana has the blue ball. Then Goran and Hana swap balls. Then Ivan and Hana swap balls. Then Goran and Hana swap balls. Which colour is Goran's ball now? Answer with a colour.",
+   "expected": "red"
+  },
+  {
+   "id": "swaps-05",
+   "family": "swaps",
+   "question": "At first, Bruno has the green ball, Chloe has the yellow ball, Jun has the red ball, Elif has the black ball. Then Bruno and Jun swap balls. Then Jun and Elif swap balls. Then Jun and Bruno swap balls. Which colour is Bruno's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-06",
+   "family": "swaps",
+   "question": "At first, Elif has the blue ball, Amara has the white ball, Chloe has the red ball, Jun has the green ball. Then Jun and Amara swap balls. Then Amara and Elif swap balls. Then Elif and Amara swap balls. Then Elif and Chloe swap balls. Which colour is Jun's ball now? Answer with a colour.",
+   "expected": "white"
+  },
+  {
+   "id": "swaps-07",
+   "family": "swaps",
+   "question": "At first, Ivan has the yellow ball, Elif has the green ball, Goran has the blue ball, Farah has the red ball. Then Elif and Goran swap balls. Then Farah and Ivan swap balls. Then Goran and Farah swap balls. Which colour is Farah's ball now? Answer with a colour.",
+   "expected": "green"
+  },
+  {
+   "id": "swaps-08",
+   "family": "swaps",
+   "question": "At first, Diego has the yellow ball, Chloe has the black ball, Ivan has the red ball, Jun has the blue ball. Then Ivan and Jun swap balls. Then Jun and Diego swap balls. Then Jun and Ivan swap balls. Then Diego and Jun swap balls. Which colour is Chloe's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-09",
+   "family": "swaps",
+   "question": "At first, Farah has the blue ball, Lena has the black ball, Amara has the yellow ball, Diego has the red ball. Then Farah and Lena swap balls. Then Amara and Farah swap balls. Then Diego and Farah swap balls. Which colour is Lena's ball now? Answer with a colour.",
+   "expected": "blue"
+  },
+  {
+   "id": "swaps-10",
+   "family": "swaps",
+   "question": "At first, Bruno has the white ball, Goran has the green ball, Farah has the blue ball, Amara has the yellow ball. Then Amara and Farah swap balls. Then Amara and Farah swap balls. Then Amara and Farah swap balls. Then Bruno and Goran swap balls. Which colour is Goran's ball now? Answer with a colour.",
+   "expected": "white"
+  },
+  {
+   "id": "swaps-11",
+   "family": "swaps",
+   "question": "At first, Ivan has the blue ball, Bruno has the green ball, Farah has the yellow ball, Chloe has the red ball. Then Ivan and Chloe swap balls. Then Ivan and Farah swap balls. Then Chloe and Bruno swap balls. Which colour is Bruno's ball now? Answer with a colour.",
+   "expected": "blue"
+  },
+  {
+   "id": "swaps-12",
+   "family": "swaps",
+   "question": "At first, Jun has the red ball, Bruno has the green ball, Amara has the yellow ball, Lena has the black ball. Then Bruno and Lena swap balls. Then Bruno and Amara swap balls. Then Amara and Jun swap balls. Then Amara and Jun swap balls. Which colour is Amara's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-13",
+   "family": "swaps",
+   "question": "At first, Amara has the blue ball, Farah has the yellow ball, Elif has the red ball, Hana has the green ball. Then Hana and Amara swap balls. Then Elif and Amara swap balls. Then Farah and Elif swap balls. Then Amara and Farah swap balls. Which colour is Farah's ball now? Answer with a colour.",
+   "expected": "red"
+  },
+  {
+   "id": "swaps-14",
+   "family": "swaps",
+   "question": "At first, Lena has the red ball, Ivan has the blue ball, Farah has the black ball, Goran has the yellow ball. Then Farah and Ivan swap balls. Then Farah and Goran swap balls. Then Ivan and Lena swap balls. Then Lena and Farah swap balls. Which colour is Lena's ball now? Answer with a colour.",
+   "expected": "yellow"
+  },
+  {
+   "id": "swaps-15",
+   "family": "swaps",
+   "question": "At first, Bruno has the red ball, Amara has the white ball, Lena has the green ball, Kofi has the blue ball. Then Kofi and Lena swap balls. Then Kofi and Amara swap balls. Then Bruno and Kofi swap balls. Then Amara and Bruno swap balls. Which colour is Lena's ball now? Answer with a colour.",
+   "expected": "blue"
+  },
+  {
+   "id": "swaps-16",
+   "family": "swaps",
+   "question": "At first, Amara has the red ball, Farah has the blue ball, Lena has the black ball, Goran has the green ball. Then Farah and Amara swap balls. Then Lena and Farah swap balls. Then Lena and Farah swap balls. Which colour is Lena's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-17",
+   "family": "swaps",
+   "question": "At first, Chloe has the yellow ball, Hana has the green ball, Bruno has the white ball, Jun has the black ball. Then Chloe and Hana swap balls. Then Jun and Hana swap balls. Then Jun and Hana swap balls. Which colour is Jun's ball now? Answer with a colour.",
+   "expected": "black"
+  },
+  {
+   "id": "swaps-18",
+   "family": "swaps",
+   "question": "At first, Jun has the red ball, Chloe has the black ball, Elif has the green ball, Hana has the blue ball. Then Chloe and Elif swap balls. Then Jun and Elif swap balls. Then Chloe and Hana swap balls. Then Chloe and Hana swap balls. Which colour is Hana's ball now? Answer with a colour.",
+   "expected": "blue"
+  },
+  {
+   "id": "swaps-19",
+   "family": "swaps",
+   "question": "At first, Jun has the black ball, Diego has the white ball, Hana has the green ball, Ivan has the red ball. Then Hana and Jun swap balls. Then Diego and Jun swap balls. Then Ivan and Diego swap balls. Then Jun and Ivan swap balls. Which colour is Diego's ball now? Answer with a colour.",
+   "expected": "red"
+  },
+  {
+   "id": "swaps-20",
+   "family": "swaps",
+   "question": "At first, Goran has the yellow ball, Chloe has the white ball, Lena has the green ball, Amara has the black ball. Then Amara and Chloe swap balls. Then Goran and Chloe swap balls. Then Goran and Lena swap balls. Which colour is Goran's ball now? Answer with a colour.",
+   "expected": "green"
+  },
+  {
+   "id": "stock-01",
+   "family": "stock",
+   "question": "A shop has 12 boxes with 12 glasses in each. 6 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "164"
+  },
+  {
+   "id": "stock-02",
+   "family": "stock",
+   "question": "A shop has 4 boxes with 15 glasses in each. 8 glasses are broken and thrown away. The shop sells 13 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "99"
+  },
+  {
+   "id": "stock-03",
+   "family": "stock",
+   "question": "A shop has 7 boxes with 12 glasses in each. 5 glasses are broken and thrown away. The shop sells 13 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "114"
+  },
+  {
+   "id": "stock-04",
+   "family": "stock",
+   "question": "A shop has 11 boxes with 24 glasses in each. 7 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "343"
+  },
+  {
+   "id": "stock-05",
+   "family": "stock",
+   "question": "A shop has 11 boxes with 12 glasses in each. 9 glasses are broken and thrown away. The shop sells 13 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "134"
+  },
+  {
+   "id": "stock-06",
+   "family": "stock",
+   "question": "A shop has 5 boxes with 8 glasses in each. 9 glasses are broken and thrown away. The shop sells 13 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "42"
+  },
+  {
+   "id": "stock-07",
+   "family": "stock",
+   "question": "A shop has 11 boxes with 12 glasses in each. 6 glasses are broken and thrown away. The shop sells 16 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "146"
+  },
+  {
+   "id": "stock-08",
+   "family": "stock",
+   "question": "A shop has 10 boxes with 15 glasses in each. 3 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "167"
+  },
+  {
+   "id": "stock-09",
+   "family": "stock",
+   "question": "A shop has 7 boxes with 8 glasses in each. 4 glasses are broken and thrown away. The shop sells 13 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "71"
+  },
+  {
+   "id": "stock-10",
+   "family": "stock",
+   "question": "A shop has 5 boxes with 24 glasses in each. 6 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "152"
+  },
+  {
+   "id": "stock-11",
+   "family": "stock",
+   "question": "A shop has 7 boxes with 6 glasses in each. 2 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "54"
+  },
+  {
+   "id": "stock-12",
+   "family": "stock",
+   "question": "A shop has 7 boxes with 12 glasses in each. 5 glasses are broken and thrown away. The shop sells 10 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "93"
+  },
+  {
+   "id": "stock-13",
+   "family": "stock",
+   "question": "A shop has 7 boxes with 12 glasses in each. 3 glasses are broken and thrown away. The shop sells 20 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "85"
+  },
+  {
+   "id": "stock-14",
+   "family": "stock",
+   "question": "A shop has 5 boxes with 12 glasses in each. 6 glasses are broken and thrown away. The shop sells 18 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "72"
+  },
+  {
+   "id": "stock-15",
+   "family": "stock",
+   "question": "A shop has 6 boxes with 12 glasses in each. 8 glasses are broken and thrown away. The shop sells 17 glasses, and then gets 4 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "95"
+  },
+  {
+   "id": "stock-16",
+   "family": "stock",
+   "question": "A shop has 11 boxes with 15 glasses in each. 2 glasses are broken and thrown away. The shop sells 17 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "191"
+  },
+  {
+   "id": "stock-17",
+   "family": "stock",
+   "question": "A shop has 11 boxes with 15 glasses in each. 5 glasses are broken and thrown away. The shop sells 11 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "179"
+  },
+  {
+   "id": "stock-18",
+   "family": "stock",
+   "question": "A shop has 5 boxes with 24 glasses in each. 5 glasses are broken and thrown away. The shop sells 16 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "147"
+  },
+  {
+   "id": "stock-19",
+   "family": "stock",
+   "question": "A shop has 8 boxes with 6 glasses in each. 3 glasses are broken and thrown away. The shop sells 19 glasses, and then gets 3 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "44"
+  },
+  {
+   "id": "stock-20",
+   "family": "stock",
+   "question": "A shop has 12 boxes with 6 glasses in each. 4 glasses are broken and thrown away. The shop sells 12 glasses, and then gets 2 more full boxes of the same kind. How many glasses does it have now? Answer with a number.",
+   "expected": "68"
+  }
+ ]
+}

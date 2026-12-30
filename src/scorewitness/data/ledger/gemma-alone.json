@@ -1,0 +1,14 @@
+{
+ "title": "Gemma alone",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(gemma:/ollama/gemma-7b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!'$gemma'",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1110111111111111111100000100000100000110100010001000010000000001001110001000000100110111101110110010",
+  "score": 0.45,
+  "compute_per_case": 1.7558,
+  "evidence": "57fec7f2195d16e7b471f240bef43a551f0fc240b3d937124a3cf9f3ddfe834d"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "title": "Stop when two agree",
+ "flaw": null,
+ "tape": "main",
+ "claim": {
+  "recipe": "(llama32:/ollama/llama3.2-3b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', deepseek:/ollama/deepseek-r1-1.5b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.', llama3:/ollama/llama3-8b($input)!'Solve this step by step, in at most six short steps. Then write the answer alone on the last line, in the form ANSWER: value.')!/scorewitness/agree?needed=2",
+  "benchmark": "everyday-100",
+  "benchmark_fingerprint": "550a0df598670c07ef02487641600eeb3f0e083a160a6d023bea306e8dbd5cc3",
+  "outcomes": "1111111111111111111100000010101100000011011110100011101110000111101101010111111111111111111111111111",
+  "score": 0.72,
+  "compute_per_case": 2.7991,
+  "evidence": "e22533fc0db1abe88cc5c7e8b6017c498c1938827a05acf0ff4830e5dadec4db"
+ }
+}
