@@ -16,6 +16,13 @@ For work on the page, run `npm run dev` in `web/` as well, and open port 5700.
 
 For the enclave of a double-blind run, see [its own guide](deploy-enclave.md).
 
+## Deploy it
+
+    (cd web && npm ci && npm run build)
+    npx vercel deploy --prod
+
+Always build first. Vercel looks for `public/` in the upload, before it builds the page itself.
+
 ## Is it well?
 
 - `/healthz`: the process runs.
@@ -30,7 +37,7 @@ Each request writes one JSON line with `trace`, `path`, `status` and `ms`. Every
 | --- | --- | --- |
 | `/readyz` says 503 | the data isn't in the build | check that `src/scorewitness/data` is part of the package |
 | `receipts: unsigned` | the key isn't set for this environment | set it, and deploy again |
-| The build on Vercel fails with `ENOENT … public/assets` | an older local build was uploaded along | delete `public/`, and deploy again |
+| The build on Vercel fails with `ENOENT … public/assets`, or the page is 404 while the API works | `public/` was old or missing in the upload | build the page first, then deploy, as above |
 | The app doesn't start, "A key is 32 bytes" | the key was cut or has a line break | set the key again. The message never contains it |
 | An honest claim is contradicted | a rule for grading or cost has changed | that's a real change of meaning. Run `scripts/make_ledger.py`, and explain it in the pull request |
 | "The signature doesn't fit" for an old receipt | the key was replaced | see below |
