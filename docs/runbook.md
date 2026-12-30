@@ -14,6 +14,8 @@ For work on the page, run `npm run dev` in `web/` as well, and open port 5700.
 | `SCOREWITNESS_WEB` | folder with the built page, when the app should serve it |
 | `SCOREWITNESS_DATA` | another folder with benchmarks, tapes and ledger |
 
+For the enclave of a double-blind run, see [its own guide](deploy-enclave.md).
+
 ## Is it well?
 
 - `/healthz`: the process runs.

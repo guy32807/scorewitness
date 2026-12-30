@@ -49,3 +49,18 @@ jobs:
         run: npm run types && git diff --exit-code src/schema.d.ts
       - run: npm test
       - run: npm run build
+
+  enclave:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: The image starts as a normal user, with a read-only disk
+        run: docker compose -f deploy/compose.yaml up --build --detach --wait --wait-timeout 120
+      - run: curl --fail --silent --show-error "http://127.0.0.1:8080/v1/evidence?nonce=0123456789abcdef"
+      - if: failure()
+        run: docker compose -f deploy/compose.yaml logs
+      - run: kubectl kustomize deploy/kubernetes > /dev/null
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check && terraform init -backend=false && terraform validate
+        working-directory: deploy/terraform

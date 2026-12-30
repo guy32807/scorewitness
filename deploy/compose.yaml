@@ -1,0 +1,31 @@
+# A practice enclave on your own machine, without protected hardware. Its receipts say so.
+#
+#   docker compose -f deploy/compose.yaml up --build
+name: scorewitness-enclave
+services:
+  enclave:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: scorewitness-enclave
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      SCOREWITNESS_ENCLAVE_PLATFORM: software
+      SCOREWITNESS_ENCLAVE_WORKLOAD: ${WORKLOAD:-practice}
+      SCOREWITNESS_ENCLAVE_MAX_MODEL_MB: ${MAX_MODEL_MB:-2048}
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 5g
+    pids_limit: 256
+    volumes: [work:/work]
+    tmpfs:
+      - /opened:mode=1777,size=2g
+      - /tmp:size=64m
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 10s
+      start_period: 20s
+volumes:
+  work:

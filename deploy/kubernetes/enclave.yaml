@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enclave
+spec:
+  # The keys and runs live in the memory of one process. A second replica would be a second enclave with other keys.
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: enclave }
+  template:
+    metadata:
+      labels: { app: enclave }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: enclave
+          image: scorewitness-enclave
+          imagePullPolicy: IfNotPresent
+          ports: [{ name: http, containerPort: 8080 }]
+          env:
+            - { name: SCOREWITNESS_ENCLAVE_PLATFORM, value: software }
+            - { name: SCOREWITNESS_ENCLAVE_WORKLOAD, value: practice }
+            - { name: SCOREWITNESS_ENCLAVE_MAX_MODEL_MB, value: "2048" }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            failureThreshold: 30
+            periodSeconds: 2
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            # A restart loses the runs, so be slow to decide.
+            periodSeconds: 30
+            failureThreshold: 5
+            timeoutSeconds: 5
+          resources:
+            requests: { cpu: 500m, memory: 1Gi }
+            # The opened model counts, too, because it lies in memory.
+            limits: { memory: 5Gi }
+          volumeMounts:
+            - { name: work, mountPath: /work }
+            - { name: opened, mountPath: /opened }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: work
+          emptyDir: { sizeLimit: 5Gi }
+        - name: opened
+          emptyDir: { medium: Memory, sizeLimit: 2Gi }
+        - name: tmp
+          emptyDir: { medium: Memory, sizeLimit: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enclave
+spec:
+  selector: { app: enclave }
+  ports: [{ name: http, port: 80, targetPort: http }]

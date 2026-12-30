@@ -124,6 +124,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sealed/example": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Sealed Example
+         * @description The receipt of a double-blind run, checked now. With `forgery`, somebody has tampered with it first.
+         */
+        get: operations["sealedExample"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/.well-known/scorewitness-keys.json": {
         parameters: {
             query?: never;
@@ -185,6 +205,15 @@ export interface components {
             /** Said */
             said: components["schemas"]["SaidView"][];
         };
+        /** CheckView */
+        CheckView: {
+            /** Name */
+            name: string;
+            /** Passed */
+            passed: boolean;
+            /** Message */
+            message: string;
+        };
         /**
          * ClaimBody
          * @description What somebody says about a recipe.
@@ -239,6 +268,15 @@ export interface components {
             findings: components["schemas"]["FindingView"][];
             found: components["schemas"]["Measured"] | null;
         };
+        /** FamilyView */
+        FamilyView: {
+            /** Name */
+            name: string;
+            /** Cases */
+            cases: number;
+            /** Correct */
+            correct: number;
+        };
         /** FindingView */
         FindingView: {
             problem: components["schemas"]["Problem"];
@@ -247,6 +285,11 @@ export interface components {
             /** Cases */
             cases: string[];
         };
+        /**
+         * Forgery
+         * @enum {string}
+         */
+        Forgery: "score" | "key" | "evidence";
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -321,6 +364,23 @@ export interface components {
             /** Needed */
             needed: number | null;
         };
+        /** ReleasedView */
+        ReleasedView: {
+            /** Cases */
+            cases: number;
+            /** Correct */
+            correct: number;
+            /** Score */
+            score: number;
+            /** Low */
+            low: number;
+            /** High */
+            high: number;
+            /** Families */
+            families: components["schemas"]["FamilyView"][];
+            /** Withheld */
+            withheld: number;
+        };
         /** RowView */
         RowView: {
             /** Id */
@@ -349,6 +409,35 @@ export interface components {
             text: string;
             /** Altered */
             altered: boolean;
+        };
+        /**
+         * SealedView
+         * @description The receipt of a double-blind run, checked now, as strictly as for a run with real secrets.
+         */
+        SealedView: {
+            /** Title */
+            title: string;
+            /**
+             * Model
+             * @description Salted commitment to the weights.
+             */
+            model: string;
+            /**
+             * Benchmark
+             * @description Salted commitment to the questions.
+             */
+            benchmark: string;
+            /** Workload */
+            workload: string;
+            /** Minutes */
+            minutes: number;
+            released: components["schemas"]["ReleasedView"];
+            /** Checks */
+            checks: components["schemas"]["CheckView"][];
+            /** Receipt */
+            receipt: {
+                [key: string]: unknown;
+            };
         };
         /** StepView */
         StepView: {
@@ -556,6 +645,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WitnessedView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sealedExample: {
+        parameters: {
+            query?: {
+                forgery?: components["schemas"]["Forgery"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SealedView"];
                 };
             };
             /** @description Validation Error */

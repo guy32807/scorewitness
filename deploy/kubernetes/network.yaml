@@ -1,0 +1,13 @@
+# The enclave answers, and never calls anybody. So a private question has no way out except the receipt.
+# This needs a network plugin that enforces policies. Docker Desktop's doesn't by default.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: enclave
+spec:
+  podSelector:
+    matchLabels: { app: enclave }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports: [{ port: http }]
+  egress: []

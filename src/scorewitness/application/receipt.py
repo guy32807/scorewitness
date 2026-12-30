@@ -69,6 +69,18 @@ class InvalidReceipt(ValueError):
     """The receipt can't be trusted. The message says why."""
 
 
+def open_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
+    """Reads the content without checking the signature. Raises InvalidReceipt."""
+    try:
+        if envelope["payloadType"] != PAYLOAD_TYPE:
+            raise InvalidReceipt("The receipt holds another kind of content.")
+        return cast("dict[str, Any]", json.loads(b64decode(envelope["payload"], validate=True)))
+    except (KeyError, TypeError, ValueError) as e:
+        if isinstance(e, InvalidReceipt):
+            raise
+        raise InvalidReceipt("This isn't a receipt in the DSSE format.") from None
+
+
 def open_receipt(envelope: Mapping[str, Any], checker: SignatureChecker) -> dict[str, Any]:
     """Checks the signature first, and reads the content only after that. Raises InvalidReceipt."""
     try:

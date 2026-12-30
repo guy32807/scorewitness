@@ -8,6 +8,8 @@ export type CaseDetail = Schemas['CaseView']
 export type Examination = Schemas['ExaminationView']
 export type Ingredients = Schemas['IngredientsView']
 export type Recipe = Schemas['RecipeView']
+export type Sealed = Schemas['SealedView']
+export type Forgery = Schemas['Forgery']
 export type Witnessed = Schemas['WitnessedView']
 
 /** An answer of the server that says what is wrong. The message is written for people. */
@@ -43,5 +45,7 @@ export const api = {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ recipe }),
     }),
+  sealedExample: (forgery?: Forgery, signal?: AbortSignal) =>
+    ask<Sealed>(`/api/sealed/example${forgery ? `?forgery=${forgery}` : ''}`, { signal }),
   keys: () => ask<{ keys: JsonWebKey[] }>('/.well-known/scorewitness-keys.json'),
 }

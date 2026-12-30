@@ -91,10 +91,30 @@ async def test_a_visitor_can_score_a_recipe_and_have_the_claim_witnessed(http: h
 
 
 @pytest.mark.parametrize(
+    ("forgery", "fails"),
+    [
+        (None, ["hardware"]),
+        ("score", ["signature", "hardware"]),
+        ("key", ["hardware", "keys"]),
+        # Without protected hardware, anybody can write such evidence. So this one check carries all the trust.
+        ("evidence", ["hardware"]),
+    ],
+)
+async def test_each_forgery_of_the_example_fails_where_it_should(
+    http: httpx.AsyncClient, forgery: str | None, fails: list[str]
+):
+    reply = await http.get("/api/sealed/example", params={"forgery": forgery} if forgery else {})
+    found = reply.json()
+    assert [c["name"] for c in found["checks"] if not c["passed"]] == fails
+    assert (found["released"]["score"] == 1) == bool(forgery)
+
+
+@pytest.mark.parametrize(
     ("method", "path", "body", "status", "says"),
     [
         ("GET", "/api/claims/nothing", None, 404, "no claim"),
         ("GET", "/api/claims/two-agree/cases/nothing", None, 404, "no case"),
+        ("GET", "/api/sealed/example?forgery=luck", None, 422, "isn't valid"),
         ("GET", "/nothing", None, 404, "Not Found"),
         ("POST", "/api/evaluate", {"recipe": "hello"}, 422, "form"),
         ("POST", "/api/evaluate", {"recipe": "(a:/ollama/other($input)!'P')!'$a'"}, 422, "don't know the model"),

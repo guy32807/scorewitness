@@ -1,0 +1,10 @@
+# Only for clusters where a practice run is enough, or where you add confidential nodes yourself.
+#   kubectl apply -k deploy/kubernetes
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: scorewitness
+resources: [namespace.yaml, enclave.yaml, network.yaml]
+images:
+  - name: scorewitness-enclave
+    # Set newName to your registry and digest to the image that both sides approved.
+    newTag: latest

@@ -49,7 +49,8 @@ footer {
 }
 nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
 }
 nav a {
   color: var(--soft);
@@ -305,6 +306,28 @@ figcaption {
 .not_checkable {
   color: var(--unsure);
 }
+.who td {
+  min-width: 8rem;
+  vertical-align: top;
+}
+.says {
+  font-size: 1.2rem;
+}
+.checks {
+  list-style: none;
+  padding: 0;
+  max-width: 46rem;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.checks span {
+  font-weight: 650;
+}
 .broken {
   list-style: none;
   padding: 0;
@@ -444,6 +467,10 @@ footer {
 }
 
 @media (max-width: 42rem) {
+  nav {
+    gap: 0 0.95rem;
+    font-size: 0.98rem;
+  }
   .broken li {
     grid-template-columns: 1fr;
   }

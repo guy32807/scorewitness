@@ -13,3 +13,7 @@ dist/
 *.key
 .DS_Store
 .vercel
+
+.terraform/
+*.tfstate*
+*.tfvars

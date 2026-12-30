@@ -8,6 +8,9 @@ Read `docs/adr/0001-hexagonal-core.md` first. The rules that matter:
   be checked gets its own verdict.
 - Don't edit `src/scorewitness/data/tapes/main` by hand. Record answers with `scripts/record.py`.
 - `tapes/altered` and the claims named `broken-*` are wrong on purpose. Don't repair them.
+- The enclave (`http/enclave.py`, `sealed_*.py`) never puts text from a part, a model or an exception into a log, an
+  error or a reply. Failures have fixed names in `Problem`. Read `docs/adr/0006-double-blind.md` before you change it.
+- A new safety rule needs a test that tries to break it, in `tests/test_sealed.py`.
 - After a change to the HTTP API: `uv run scorewitness openapi > docs/openapi.json`, then `npm run types` in `web/`.
 
 Before you finish, all of these must pass:

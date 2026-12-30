@@ -66,3 +66,9 @@ class Ed25519Checker:
         except InvalidSignature:
             return False
         return True
+
+
+class Ed25519Checkers:
+    def for_key(self, public_key: str) -> Ed25519Checker:
+        """Raises InvalidKey."""
+        return Ed25519Checker(public_key)

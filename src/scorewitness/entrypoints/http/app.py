@@ -1,24 +1,22 @@
 """The HTTP side: it turns requests into calls to the core, and results into JSON. It decides nothing by itself."""
 
 import json
-from http import HTTPStatus
-from typing import Annotated, Any
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi import Path as InPath
-from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from starlette.exceptions import HTTPException as StarletteHTTPException
-from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ...application.evaluate import IncompleteEvidence, trace
+from ...application.forgery import Forgery
 from ...application.ports import Entry
 from ...application.receipt import receipt
 from ...bootstrap import Services
 from ...domain.claim import Claim, Method
 from ...domain.recipe import InvalidRecipe
-from .telemetry import Telemetry, log
+from .errors import BodyLimit, handle_errors, problem
+from .telemetry import Telemetry
 from .views import (
     BoardView,
     CaseSummary,
@@ -32,51 +30,17 @@ from .views import (
     ModelView,
     RowView,
     SaidView,
+    SealedView,
     WitnessedView,
 )
 
 MAX_BODY = 64 * 1024
 
 
-def problem(request: Request, status: int, detail: str, **more: Any) -> JSONResponse:
-    """RFC 9457, so every error has the same form."""
-    body = {
-        "type": "about:blank",
-        "title": HTTPStatus(status).phrase,
-        "status": status,
-        "detail": detail,
-        "trace": getattr(request.state, "trace", None),
-        **more,
-    }
-    return JSONResponse(body, status, media_type="application/problem+json")
-
-
-class BodyLimit:
-    """Refuses a large body while it comes in. The length in the header can be missing or wrong."""
-
-    def __init__(self, app: ASGIApp, limit: int):
-        self._app, self._limit = app, limit
-
-    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if scope["type"] != "http":
-            return await self._app(scope, receive, send)
-        size = 0
-
-        async def limited() -> Message:
-            nonlocal size
-            message = await receive()
-            size += len(message.get("body", b""))
-            if size > self._limit:
-                raise HTTPException(413, f"A request has at most {self._limit // 1024} KB.")
-            return message
-
-        await self._app(scope, limited, send)
-
-
 def create_app(services: Services) -> FastAPI:
     app = FastAPI(
         title="Scorewitness",
-        version="0.1.0",
+        version="0.2.0",
         description="Replays a claimed benchmark score, and signs what it found.",
         docs_url=None,
         redoc_url=None,
@@ -90,15 +54,7 @@ def create_app(services: Services) -> FastAPI:
 
 
 def _handle_errors(app: FastAPI) -> None:
-    async def http_error(request: Request, e: Exception) -> Response:
-        assert isinstance(e, StarletteHTTPException)
-        return problem(request, e.status_code, str(e.detail))
-
-    async def invalid_request(request: Request, e: Exception) -> Response:
-        assert isinstance(e, RequestValidationError)
-        # The input isn't sent back. It can be long, and the sender has it.
-        errors = [{"field": ".".join(map(str, x["loc"][1:])), "message": x["msg"]} for x in e.errors()]
-        return problem(request, 422, "The request isn't valid.", errors=errors)
+    handle_errors(app)
 
     async def invalid_recipe(request: Request, e: Exception) -> Response:
         return problem(request, 422, str(e))
@@ -108,16 +64,8 @@ def _handle_errors(app: FastAPI) -> None:
         detail = f"Answers for {len(e.missing) + len(e.altered)} cases aren't recorded, so this can't be replayed."
         return problem(request, 422, detail, cases=[*e.missing, *e.altered][:10])
 
-    async def unexpected(request: Request, e: Exception) -> Response:
-        fields = {"trace": getattr(request.state, "trace", None)}
-        log.error("unexpected error", exc_info=e, extra={"fields": fields})
-        return problem(request, 500, "Something went wrong on our side. Please name the trace when you report it.")
-
-    app.add_exception_handler(StarletteHTTPException, http_error)
-    app.add_exception_handler(RequestValidationError, invalid_request)
     app.add_exception_handler(InvalidRecipe, invalid_recipe)
     app.add_exception_handler(IncompleteEvidence, incomplete)
-    app.add_exception_handler(Exception, unexpected)
 
 
 def _add_routes(app: FastAPI, services: Services) -> None:
@@ -202,6 +150,14 @@ def _add_routes(app: FastAPI, services: Services) -> None:
     async def post_witness(body: ClaimBody) -> WitnessedView:  # pyright: ignore[reportUnusedFunction]
         """Replays a claim that somebody sends, and signs what came out."""
         return await witnessed(body.to_claim())
+
+    @app.get("/api/sealed/example", operation_id="sealedExample")
+    async def get_sealed_example(  # pyright: ignore[reportUnusedFunction]
+        forgery: Forgery | None = None,
+    ) -> SealedView:
+        """The receipt of a double-blind run, checked now. With `forgery`, somebody has tampered with it first."""
+        shown = await services.sealed.forged(forgery) if forgery else services.sealed.receipt
+        return SealedView.of(services.sealed.check(shown), shown)
 
     @app.get("/.well-known/scorewitness-keys.json", operation_id="keys")
     async def get_keys() -> KeyView:  # pyright: ignore[reportUnusedFunction]

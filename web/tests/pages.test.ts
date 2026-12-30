@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { Row } from '../src/api'
 import BoardPage from '../src/pages/BoardPage.vue'
+import SealedPage from '../src/pages/SealedPage.vue'
 import CaseGrid from '../src/parts/CaseGrid.vue'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -45,4 +46,21 @@ it('says right, wrong and named in words, not only in colour', async () => {
   expect(labels).toEqual(['a: right', 'b: wrong, named in a finding', 'c: no result'])
   await grid.findAll('button')[1]!.trigger('click')
   expect(grid.emitted('select')).toEqual([['b']])
+})
+
+it('shows which check notices a forged receipt', async () => {
+  const released = { cases: 60, correct: 30, score: 0.5, low: 0.4, high: 0.6, families: [], withheld: 0 }
+  const fetch = vi.fn().mockImplementation(async (path: string) => {
+    const passed = !path.includes('forgery=score')
+    const checks = [{ name: 'signature', passed, message: passed ? 'It fits.' : "It doesn't fit." }]
+    return Response.json({ released, checks, receipt: { payload: btoa('{}') } })
+  })
+  vi.stubGlobal('fetch', fetch)
+  const page = mount(SealedPage)
+  await flushPromises()
+  expect(page.get('.checks').text()).toContain('✓ Signature')
+  await page.get('input[value=score]').setValue()
+  await flushPromises()
+  expect(page.get('.checks').text()).toContain('✕ Signature')
+  expect(page.text()).toContain('covers the whole receipt')
 })

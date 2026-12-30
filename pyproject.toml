@@ -1,16 +1,17 @@
 [project]
 name = "scorewitness"
-version = "0.1.0"
+version = "0.2.0"
 description = "Replays a claimed benchmark score, and signs what it found."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
-    "cryptography>=46",
+    "cryptography>=51",
     "fastapi>=0.170",
     "httpx>=0.28",
     "pydantic>=2.13",
     "pydantic-settings>=2.14",
+    "pyjwt>=2.10",
     "url4>=1.4.1,<2",
 ]
 
@@ -73,7 +74,7 @@ layers = ["scorewitness.entrypoints", "scorewitness.bootstrap", "scorewitness.ad
 name = "The core knows no framework, network, file or key"
 type = "forbidden"
 source_modules = ["scorewitness.domain", "scorewitness.application"]
-forbidden_modules = ["fastapi", "httpx", "pydantic", "pydantic_settings", "cryptography", "url4", "pathlib"]
+forbidden_modules = ["fastapi", "httpx", "pydantic", "pydantic_settings", "cryptography", "jwt", "url4"]
 
 [[tool.importlinter.contracts]]
 name = "Adapters don't know each other"

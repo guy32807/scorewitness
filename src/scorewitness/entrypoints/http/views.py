@@ -1,11 +1,13 @@
 """What the API sends and accepts. The core has its own types, so either side can change without the other."""
 
+from datetime import datetime
 from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from ...application.board import Row
 from ...application.ports import Entry
+from ...application.sealed_receipt import CheckedReceipt
 from ...application.witness import Examination
 from ...domain.claim import Claim, Finding, Method, Problem, Verdict
 from ...domain.recipe import Agree, Recipe, Take
@@ -213,6 +215,57 @@ class IngredientsView(BaseModel):
 
     instruction: str
     models: list[ModelView]
+
+
+class CheckView(BaseModel):
+    name: str
+    passed: bool
+    message: str
+
+
+class FamilyView(BaseModel):
+    name: str
+    cases: int
+    correct: int
+
+
+class ReleasedView(BaseModel):
+    cases: int
+    correct: int
+    score: float
+    low: float
+    high: float
+    families: list[FamilyView]
+    withheld: int
+
+
+class SealedView(BaseModel):
+    """The receipt of a double-blind run, checked now, as strictly as for a run with real secrets."""
+
+    title: str
+    model: str = Field(description="Salted commitment to the weights.")
+    benchmark: str = Field(description="Salted commitment to the questions.")
+    workload: str
+    minutes: float
+    released: ReleasedView
+    checks: list[CheckView]
+    receipt: dict[str, Any]
+
+    @classmethod
+    def of(cls, checked: CheckedReceipt, receipt: dict[str, Any]) -> Self:
+        predicate = checked.content["predicate"]
+        terms, execution = predicate["terms"], predicate["execution"]
+        start, end = (datetime.fromisoformat(execution[name]) for name in ("startedAt", "finishedAt"))
+        return cls(
+            title=terms["title"],
+            model=terms["model"],
+            benchmark=terms["benchmark"],
+            workload=terms["workload"],
+            minutes=round((end - start).total_seconds() / 60, 1),
+            released=ReleasedView.model_validate(predicate["released"]),
+            checks=[CheckView(name=c.name, passed=c.passed, message=c.message) for c in checked.checks],
+            receipt=receipt,
+        )
 
 
 class KeyView(BaseModel):

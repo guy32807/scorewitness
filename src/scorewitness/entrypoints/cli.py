@@ -10,13 +10,14 @@ import sys
 from collections.abc import Callable, Sequence
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, cast
+from typing import cast
 
 import httpx
 
 from ..adapters.ed25519 import Ed25519Checker, Ed25519Signer, InvalidKey
 from ..adapters.files import claim_from_json
 from ..adapters.openai_compatible import OpenAICompatible
+from ..adapters.syft_claims import syft_claims
 from ..application.evaluate import IncompleteEvidence
 from ..application.ports import Entry, SourceUnavailable
 from ..application.receipt import InvalidReceipt, open_receipt, receipt
@@ -25,12 +26,10 @@ from ..bootstrap import Services, Settings, build
 from ..domain.claim import Method, Verdict
 from ..domain.evaluation import CaseResult
 from ..domain.recipe import InvalidRecipe
+from . import sealed_cli
+from .errors import WrongUse, read_json
 
 EXIT = {Verdict.CONFIRMED: 0, Verdict.CONTRADICTED: 1, Verdict.NOT_CHECKABLE: 3}
-
-
-class WrongUse(Exception):
-    pass
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -47,21 +46,16 @@ def _parser() -> argparse.ArgumentParser:
     verify.add_argument("--fresh", action="store_true", help="ask the models again instead of replaying")
     verify.add_argument("--server", default="http://localhost:11434/v1/", help="model server for --fresh")
     verify.add_argument("--receipt", type=Path, help="write the receipt to this file")
+    verify.add_argument("--syft-claims", type=Path, help="write the result for the receipt of a PySyft enclave")
 
     check = commands.add_parser("check", help="check the signature of a receipt, and print what it says")
     check.add_argument("receipt", type=Path)
     check.add_argument("--key", required=True, help="the public key as base64")
 
+    sealed_cli.add_parser(commands)
     commands.add_parser("new-key", help="make a key for signing, and print both halves")
     commands.add_parser("openapi", help="print the description of the HTTP API")
     return parser
-
-
-def _read_json(path: Path) -> Any:
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        raise WrongUse(f"{path} can't be read: {e}") from None
 
 
 def _entry(services: Services, name: str) -> Entry:
@@ -70,7 +64,7 @@ def _entry(services: Services, name: str) -> Entry:
     path = Path(name)
     if not path.exists():
         raise WrongUse(f"{name!r} is neither a file nor one of: {', '.join(services.by_id)}")
-    value = _read_json(path)
+    value = read_json(path)
     try:
         return Entry(path.stem, path.stem, claim_from_json(value.get("claim", value)))
     except (ValueError, AttributeError) as e:
@@ -127,6 +121,9 @@ async def _verify(services: Services, args: argparse.Namespace) -> int:
         path = cast("Path", args.receipt)
         path.write_text(json.dumps(receipt(seen, services.signer), indent=1) + "\n", encoding="utf-8")
         print(f"receipt     {path}" + ("" if services.signer else " (unsigned: SCOREWITNESS_SIGNING_KEY isn't set)"))
+    if args.syft_claims and seen.found:
+        claims = syft_claims(seen, services.recipes.read(seen.claim.recipe), services.catalogue)
+        args.syft_claims.write_text(json.dumps(claims, indent=1) + "\n", encoding="utf-8")
     return EXIT[seen.verdict]
 
 
@@ -143,7 +140,7 @@ def _print(seen: Examination) -> None:
 
 def _check(args: argparse.Namespace) -> int:
     try:
-        content = open_receipt(_read_json(args.receipt), Ed25519Checker(args.key))
+        content = open_receipt(read_json(args.receipt), Ed25519Checker(args.key))
     except InvalidReceipt as e:
         print(f"invalid: {e}")
         return 1
@@ -170,6 +167,8 @@ def _run(args: argparse.Namespace) -> int:
     match args.command:
         case "check":
             return _check(args)
+        case "sealed":
+            return sealed_cli.run(args)
         case "new-key":
             return _new_key()
         case "board":
@@ -189,6 +188,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         code, message = 2, str(e)
     except (InvalidRecipe, SourceUnavailable) as e:
         code, message = 3, str(e)
+    except InvalidReceipt as e:
+        code, message = 1, str(e)
     except IncompleteEvidence as e:
         code, message = 3, f"answers aren't recorded for {len(e.missing) + len(e.altered)} cases"
     print(f"scorewitness: {message}", file=sys.stderr)

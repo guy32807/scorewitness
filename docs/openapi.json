@@ -3,7 +3,7 @@
  "info": {
   "title": "Scorewitness",
   "description": "Replays a claimed benchmark score, and signs what it found.",
-  "version": "0.1.0"
+  "version": "0.2.0"
  },
  "paths": {
   "/api/board": {
@@ -212,6 +212,53 @@
     }
    }
   },
+  "/api/sealed/example": {
+   "get": {
+    "summary": "Get Sealed Example",
+    "description": "The receipt of a double-blind run, checked now. With `forgery`, somebody has tampered with it first.",
+    "operationId": "sealedExample",
+    "parameters": [
+     {
+      "name": "forgery",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Forgery"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Forgery"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SealedView"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/.well-known/scorewitness-keys.json": {
    "get": {
     "summary": "Get Keys",
@@ -350,6 +397,29 @@
      "said"
     ],
     "title": "CaseView"
+   },
+   "CheckView": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "passed": {
+      "type": "boolean",
+      "title": "Passed"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "passed",
+     "message"
+    ],
+    "title": "CheckView"
    },
    "ClaimBody": {
     "properties": {
@@ -522,6 +592,29 @@
     ],
     "title": "ExaminationView"
    },
+   "FamilyView": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "correct": {
+      "type": "integer",
+      "title": "Correct"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "cases",
+     "correct"
+    ],
+    "title": "FamilyView"
+   },
    "FindingView": {
     "properties": {
      "problem": {
@@ -546,6 +639,15 @@
      "cases"
     ],
     "title": "FindingView"
+   },
+   "Forgery": {
+    "type": "string",
+    "enum": [
+     "score",
+     "key",
+     "evidence"
+    ],
+    "title": "Forgery"
    },
    "HTTPValidationError": {
     "properties": {
@@ -732,6 +834,52 @@
     ],
     "title": "RecipeView"
    },
+   "ReleasedView": {
+    "properties": {
+     "cases": {
+      "type": "integer",
+      "title": "Cases"
+     },
+     "correct": {
+      "type": "integer",
+      "title": "Correct"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "low": {
+      "type": "number",
+      "title": "Low"
+     },
+     "high": {
+      "type": "number",
+      "title": "High"
+     },
+     "families": {
+      "items": {
+       "$ref": "#/components/schemas/FamilyView"
+      },
+      "type": "array",
+      "title": "Families"
+     },
+     "withheld": {
+      "type": "integer",
+      "title": "Withheld"
+     }
+    },
+    "type": "object",
+    "required": [
+     "cases",
+     "correct",
+     "score",
+     "low",
+     "high",
+     "families",
+     "withheld"
+    ],
+    "title": "ReleasedView"
+   },
    "RowView": {
     "properties": {
      "id": {
@@ -820,6 +968,60 @@
      "altered"
     ],
     "title": "SaidView"
+   },
+   "SealedView": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model",
+      "description": "Salted commitment to the weights."
+     },
+     "benchmark": {
+      "type": "string",
+      "title": "Benchmark",
+      "description": "Salted commitment to the questions."
+     },
+     "workload": {
+      "type": "string",
+      "title": "Workload"
+     },
+     "minutes": {
+      "type": "number",
+      "title": "Minutes"
+     },
+     "released": {
+      "$ref": "#/components/schemas/ReleasedView"
+     },
+     "checks": {
+      "items": {
+       "$ref": "#/components/schemas/CheckView"
+      },
+      "type": "array",
+      "title": "Checks"
+     },
+     "receipt": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Receipt"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "model",
+     "benchmark",
+     "workload",
+     "minutes",
+     "released",
+     "checks",
+     "receipt"
+    ],
+    "title": "SealedView",
+    "description": "The receipt of a double-blind run, checked now, as strictly as for a run with real secrets."
    },
    "StepView": {
     "properties": {
