@@ -7,7 +7,7 @@ __pycache__/
 .import_linter_cache/
 node_modules/
 dist/
-public/
+/public/
 .vercel/
 .env*
 *.key
